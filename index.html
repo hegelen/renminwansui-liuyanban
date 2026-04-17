@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>人民万岁</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6b0f0f 0%, #9e2a2a 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, '微软雅黑', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* 左右双栏主容器 */
+        .hero-board {
+            max-width: 1400px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 215, 150, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        /* 左侧：图片区域 */
+        .left-image {
+            flex: 1.2;
+            min-width: 280px;
+            background: #2c0a0a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,200,100,0.08) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+        }
+
+        .image-frame {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            text-align: center;
+            filter: drop-shadow(0 10px 18px rgba(0,0,0,0.3));
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 32px;
+            border: 4px solid #ffdd99;
+            background: #f7e9d7;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            margin-top: 1.8rem;
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #fff1c1, #ffcd7e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: center;
+            font-family: 'Times New Roman', '宋体', serif;
+        }
+
+        .sub-motto {
+            margin-top: 0.8rem;
+            color: #f5cf9b;
+            font-size: 1rem;
+            border-top: 1px solid rgba(255,220,150,0.5);
+            padding-top: 0.8rem;
+            width: 80%;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* 右侧：留言滚动区域（畅言评论区） */
+        .right-messages {
+            flex: 1.8;
+            min-width: 320px;
+            background: #fefaf2;
+            display: flex;
+            flex-direction: column;
+            padding: 1.8rem 1.8rem 1.5rem 1.8rem;
+            border-left: 1px solid #f0dbc0;
+        }
+
+        .messages-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            border-bottom: 3px solid #c33c2e;
+            padding-bottom: 0.7rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .messages-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #b13b2c, #88261a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 畅言评论区滚动容器 */
+        .comments-scroll-container {
+            flex: 1;
+            overflow-y: auto;
+            max-height: 70vh;
+            min-height: 400px;
+            padding-right: 0.3rem;
+        }
+
+        /* 自定义滚动条 */
+        .comments-scroll-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .comments-scroll-container::-webkit-scrollbar-track {
+            background: #f0e2d0;
+            border-radius: 10px;
+        }
+
+        .comments-scroll-container::-webkit-scrollbar-thumb {
+            background: #bc5a48;
+            border-radius: 10px;
+        }
+
+        /* 畅言挂载点样式 */
+        #SOHUCS {
+            width: 100% !important;
+        }
+
+        /* 响应式: 小于860px 切换为上下布局 */
+        @media (max-width: 860px) {
+            body {
+                padding: 1rem;
+            }
+            .hero-board {
+                flex-direction: column;
+            }
+            .left-image {
+                border-radius: 2rem 2rem 0 0;
+                padding: 1.5rem;
+            }
+            .right-messages {
+                border-left: none;
+                border-top: 1px solid #f0dbc0;
+            }
+            .comments-scroll-container {
+                max-height: 55vh;
+                min-height: 350px;
+            }
+            .image-caption {
+                font-size: 1.6rem;
+                letter-spacing: 3px;
+            }
+        }
+
+        /* 加载提示 */
+        .loading-tips {
+            text-align: center;
+            padding: 2rem;
+            color: #b38f6e;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<div class="hero-board">
+    <!-- 左侧区域：图片保持不变 -->
+    <div class="left-image">
+        <div class="image-frame">
+            <img src="index.jfif" alt="人民万岁" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23b1422f\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%23ffddbb\' font-size=\'28\' font-family=\'monospace\'%3E人民万岁%3C/text%3E%3C/svg%3E';">
+        </div>
+        <div class="image-caption">
+            人民万岁
+        </div>
+        <div class="sub-motto">
+            江山就是人民 · 人民就是江山
+        </div>
+    </div>
+
+    <!-- 右侧区域：留言滚动显示（畅言评论区） -->
+    <div class="right-messages">
+        <div class="messages-header">
+            <h2>❤️</h2>
+        </div>
+        
+        <!-- 滚动容器：畅言评论将在此区域内滚动 -->
+        <div class="comments-scroll-container" id="commentsScrollArea">
+            <div class="loading-tips">✨ 留言板加载中，请稍候...</div>
+            <!-- 畅言挂载点 -->
+            <div id="SOHUCS" sid="rmws.cn"></div>
+        </div>
+    </div>
+</div>
+
+此处为畅言代码，从畅言获取，最好是适配版
+
+<!-- 确保右侧滚动区域正常工作：畅言iframe内容较长时可滚动 -->
+<style>
+    /* 让畅言评论框内所有内容自然撑开滚动容器 */
+    .comments-scroll-container #SOHUCS,
+    .comments-scroll-container .cy-wrapper,
+    .comments-scroll-container iframe {
+        width: 100% !important;
+    }
+    /* 保证加载提示消失后，评论区完全显示在滚动容器内 */
+    .loading-tips {
+        text-align: center;
+        padding: 2rem;
+        color: #b38f6e;
+        font-style: italic;
+    }
+</style>
+</body>
+</html>
